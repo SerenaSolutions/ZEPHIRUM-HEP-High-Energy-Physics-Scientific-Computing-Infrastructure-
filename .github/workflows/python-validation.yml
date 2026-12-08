@@ -16,16 +16,14 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          # Test the PR head commit directly; avoid fetching a synthetic merge ref.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Report baseline status
-        run: |
-          python --version
-          if [ -d tests ] && find tests -type f -name 'test_*.py' -print -quit | grep -q .; then
-            python -m pip install pytest
-            python -m pytest -q
-          else
-            echo "No imported Python test suite yet; automated tests are pending."
-          fi
+      - name: Install test dependency
+        run: python -m pip install --disable-pip-version-check pytest
+      - name: Run repository contract tests
+        run: python -m pytest -q
