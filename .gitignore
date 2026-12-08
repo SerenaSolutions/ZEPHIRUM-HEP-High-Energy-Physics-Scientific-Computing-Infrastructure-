@@ -1,68 +1,32 @@
-# Prerequisites
-*.d
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+# Environments and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
 
-# Precompiled Headers
-*.gch
-*.pch
+# Scientific data and generated artifacts
+*.root
+*.parquet
+*.h5
+*.hdf5
+*.npy
+*.npz
+data/raw/
+data/private/
+reports/generated/
 
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
-# Build directories
-[Bb]uild/
-[Bb]uild-*/
-cmake-build-*/
-
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
-
-# Temporary files
-*.tmp
-*.log
-*.bak
-*.swp
-
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
-.cache/
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
