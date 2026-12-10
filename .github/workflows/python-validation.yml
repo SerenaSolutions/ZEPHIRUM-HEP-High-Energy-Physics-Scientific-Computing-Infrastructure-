@@ -17,8 +17,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          # Test the PR head commit directly; avoid fetching a synthetic merge ref.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Check out the PR source branch; for push/manual runs use the triggering ref.
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
