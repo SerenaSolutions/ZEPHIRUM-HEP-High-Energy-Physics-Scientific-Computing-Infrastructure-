@@ -1,0 +1,17 @@
+# GitHub Linguist classification
+# Keep source languages detectable; documentation and generated data are not source code.
+
+*.py linguist-language=Python
+*.sh linguist-language=Shell
+*.bash linguist-language=Shell
+*.yml linguist-language=YAML
+*.yaml linguist-language=YAML
+*.json linguist-language=JSON
+*.md linguist-documentation
+
+# Scientific data and generated outputs must not distort source-language statistics.
+*.root linguist-vendored
+*.parquet linguist-vendored
+*.h5 linguist-vendored
+*.hdf5 linguist-vendored
+reports/generated/** linguist-generated
